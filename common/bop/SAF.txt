@@ -1,0 +1,164 @@
+SAF_the_ongoing_situation = {
+	initial_value = 0.1
+	left_side = SAF_internal_opposition_side 	
+	right_side = SAF_the_government_side	
+	decision_category = SAF_internal_situation_decisions
+	### The "middle ground"
+	range = {
+		id = SAF_balance_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_cost = 0.25
+		}
+		on_activate = {
+			
+		}
+		on_deactivate = {
+			# deactivation effect
+		}
+
+	}
+
+	### Resistance 
+	side = {
+		id = SAF_internal_opposition_side	
+		icon = GFX_bop_SAF_resistance_side_[GetSAFResistanceLeader]
+		range = {
+			id = SAF_internal_resistance_total_control_range
+			min = -1
+			max = -0.9
+			modifier = {
+				political_power_cost = 0.45
+			}
+			on_activate = {
+				set_power_balance_gfx = {
+					id = SAF_the_ongoing_situation
+					side = SAF_internal_opposition_side
+					gfx = GFX_bop_SAF_resistance_side_[GetSAFResistanceLeader]_improved
+				}
+			}
+			on_deactivate = {
+			}
+
+		}
+		range = {
+			id = SAF_internal_resistance_dominant_range
+			min = -0.9
+			max = -0.65
+			modifier = {
+				political_power_cost = 0.4
+			}
+			on_activate = {
+				
+			}
+			on_deactivate = {
+				
+			}
+
+		}
+		range = {
+			id = SAF_internal_resistance_power_range
+			min = -0.65
+			max = -0.35
+			modifier = {
+				political_power_cost = 0.35
+			}
+			on_activate = {
+				
+			}
+			on_deactivate = {
+				
+			}
+
+		}
+		range = {
+			id = SAF_internal_resistance_influence_range
+			min = -0.35
+			max = -0.15
+			modifier = {
+				political_power_cost = 0.3
+			}
+			on_activate = {
+				
+			}
+			on_deactivate = {
+				
+			}
+
+		}
+	}
+	
+	### Harmony
+	side = {
+		id = SAF_the_government_side	
+		icon = GFX_bop_[GetSAFGovernmentSide]
+		range = {
+			id = SAF_government_influence_range
+			min = 0.15
+			max = 0.35
+			modifier = {
+				political_power_cost = 0.2
+				industry_free_repair_factor = 0.2
+			}
+			on_activate = {
+				
+			}
+			on_deactivate = {
+				# deactivation effect
+			}
+
+		}
+		range = {
+			id = SAF_government_power_range
+			min = 0.35
+			max = 0.65
+			modifier = {
+				political_power_cost = 0.15
+				industry_free_repair_factor = 0.25
+			}
+			on_activate = {
+		
+			}
+			on_deactivate = {
+				# deactivation effect
+			}
+
+		}
+		range = {
+			id = SAF_government_dominant_range
+			min = 0.65
+			max = 0.9
+			modifier = {
+				political_power_cost = 0.1
+			}
+			on_activate = {
+			
+			}
+			on_deactivate = {
+				# deactivation effect
+			}
+
+		}
+		range = {
+			id = SAF_government_total_control_range
+			min = 0.9
+			max = 1
+			modifier = {
+				political_power_cost = 0.05
+				industry_free_repair_factor = 0.5
+			}
+			on_activate = {
+				set_power_balance_gfx = {
+					id = SAF_the_ongoing_situation
+					side = SAF_the_[GetSAFGovernmentSide]_side
+					gfx = GFX_bop_[GetSAFGovernmentSide]_improved
+				}
+			}
+			on_deactivate = {
+				# deactivation effect
+			}
+
+		}
+	}
+}

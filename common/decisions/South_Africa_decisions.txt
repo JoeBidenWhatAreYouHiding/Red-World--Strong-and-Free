@@ -204,3 +204,147 @@ noughts = {
 		}
 	}
 }
+
+SAF_internal_situation_decisions = {
+	SAF_increase_boss_actions = {
+		icon = generic_police_action
+		available = {
+			NOT = {
+				has_country_flag = SAF_doing_stuff
+			}
+		}
+		
+		allowed = {
+			tag = SAF
+		}
+		
+		custom_cost_text = decision_cost_CP_25
+		custom_cost_trigger = {
+			command_power > 24.99
+		}
+		
+		complete_effect = {
+			set_country_flag = SAF_doing_stuff
+		}
+		
+		remove_effect = {
+			clr_country_flag = SAF_doing_stuff
+			add_power_balance_value = {
+				id = SAF_the_ongoing_situation
+				value = 0.1
+			}
+		}
+		days_remove = 40
+		fire_only_once = no
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	SAF_assassinate_resistance_figures = {
+		icon = generic_assassination
+		available = {
+			NOT = {
+				has_country_flag = SAF_doing_stuff
+			}
+		}
+		
+		allowed = {
+			tag = SAF
+		}
+		
+		cost = 70
+		
+		complete_effect = {
+			set_country_flag = SAF_doing_stuff
+		}
+		
+		remove_effect = {
+			clr_country_flag = SAF_doing_stuff
+			add_manpower = -20
+			add_power_balance_value = {
+				id = SAF_the_ongoing_situation
+				value = 0.06
+			}
+		}
+		days_remove = 40
+		fire_only_once = no
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	SAF_speak_to_the_nation = {
+		icon = generic_tv
+		available = {
+			NOT = {
+				has_country_flag = SAF_doing_stuff
+			}
+		}
+		
+		allowed = {
+			tag = SAF
+		}
+		
+		cost = 50
+		
+		complete_effect = {
+			set_country_flag = SAF_doing_stuff
+		}
+		
+		remove_effect = {
+			clr_country_flag = SAF_doing_stuff
+			add_stability = 0.02
+			add_power_balance_value = {
+				id = SAF_the_ongoing_situation
+				value = 0.05
+			}
+		}
+		days_remove = 40
+		fire_only_once = no
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+	SAF_psychological_warfare = {
+		icon = generic_brainwash
+		available = {
+			NOT = {
+				has_country_flag = SAF_doing_stuff
+			}
+		}
+		
+		allowed = {
+			tag = SAF
+		}
+		
+		custom_cost_trigger = {
+			command_power > 24
+			has_political_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25_pp_25
+		
+		complete_effect = {
+			set_country_flag = SAF_doing_stuff
+		}
+		
+		remove_effect = {
+			clr_country_flag = SAF_doing_stuff
+			add_stability = 0.02
+			add_power_balance_value = {
+				id = SAF_the_ongoing_situation
+				value = 0.1
+			}
+		}
+		days_remove = 40
+		fire_only_once = no
+		
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
