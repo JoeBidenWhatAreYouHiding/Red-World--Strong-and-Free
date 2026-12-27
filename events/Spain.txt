@@ -2357,9 +2357,7 @@ country_event = {
 		idea_SPR_subversives_organizing
 		idea_spr_military_anger
 		}
-		custom_effect_tooltip = SPR_you_can_train_and_edit_now
 		hidden_effect = {
-			country_lock_all_division_template = no
 			every_country = {
 				limit = {
 					NOT = {
@@ -2920,6 +2918,13 @@ country_event = {
 			tag = SPR
 			tag = SPN
 		}
+		OR = {
+			surrender_progress > 0.75
+			NOT = {
+				controls_state = 41
+			}
+			has_country_flag = spr_separatist_war_started_120_days_ago
+		}
 		NOT = {
 			has_country_flag = spain_gets_revenge
 		}
@@ -2949,7 +2954,6 @@ country_event = {
 			has_war_with = CAT
 			has_war_with = BSQ
 		}
-		has_country_flag = spr_separatist_war_started_120_days_ago
 	}
 
 	mean_time_to_happen = {
@@ -3021,6 +3025,12 @@ country_event = {
 		has_country_flag = catalan_war
 		CAT = {
 			controls_province = 6906
+		}
+		OR = {
+			surrender_progress > 0.75
+			NOT = {
+				controls_state = 41
+			}
 		}
 		NOT = {
 			has_country_flag = spain_gets_revenge
@@ -11440,6 +11450,7 @@ country_event = {
 	option = {
 		name = spain.177.o1
 		set_country_flag = spr_separatist_war_started_120_days_ago
+		clr_country_flag = catalan_war
 	}
 }
 #more death penalty
@@ -16156,113 +16167,118 @@ country_event = {
 		}
 	}
 }
-#Nationalist Spain is fucked, they must surrender
-country_event = {
-	id = spain.803
-	title = spain.803.t
-	desc = spain.803.d
-	picture = spr_humiliating_defeat
-
-	fire_only_once = yes
-
-	trigger = {
-		OR = {
-			tag = SPR
-			tag = SPN
-		}
-		has_country_flag = catalan_war
-		has_war_with = CAT
-		surrender_progress > 0.75
-		NOT = {
-			has_war_with = SPN
-		}
-		NOT = {
-			has_war_with = SPR
-		}
-		NOT = {
-			has_completed_focus = SPR_republican_coup
-		}
-		NOT = {
-			has_completed_focus = SPR_military_coup
-		}
-		NOT = {
-			has_completed_focus = SPR_felipe_stays
-		}
-		NOT = {
-			has_completed_focus = carlist_el_rey_rojo
-		}
-		NOT = {
-			has_completed_focus = stalinist_factional_deadlock
-		}
-	}
-
-	mean_time_to_happen = {
-		days = 1
-	}
-
-	option = { #sign peace
-		name = spain.803.a
-		CAT = {
-			transfer_state = 167
-			transfer_state = 177
-		}
-		hidden_effect = {
-			white_peace = GAL
-			white_peace = BSQ
-			white_peace = CAT
-		}
-		IF = {
-			limit = {country_exists = SPN}
-			SPN = {
-				annex_country = {
-					target = SPR
-					transfer_troops = no
-				}
-			}
-		}
-		ELSE = {
-			remove_ideas = {
-		idea_SPR_subversives_organizing
-		idea_spr_military_anger
-		}
-			set_country_flag = military_coup
-			mark_focus_tree_layout_dirty = yes
-			set_party_name = {
-				ideology = fascist
-				long_name = SPR_Military_Administration_long
-				name = SPR_Military_Administration
-			}
-			create_country_leader = {
-				 name = "Fulgencio Coll Bucher"
-				 picture = Portrait_SPR_Fulgencio_Coll_Bucher.dds
-				 ideology = francoist
-			}
-			set_politics = {
-				ruling_party = fascist
-				elections_allowed = no
-				last_election = "1935.12.17"
-				election_frequency = 48
-			}
-			add_popularity = {
-				ideology = nationalist
-				popularity = 0.06
-			}
-			add_popularity = {
-				ideology = fascist
-				popularity = 0.20
-			}
-			add_popularity = {
-				ideology = national_bolshevik
-				popularity = 0.15
-			}
-			add_popularity = {
-				ideology = monarchist
+#Nationalist Spain is fucked, they must surrender DUPLICATE EVENT
+#country_event = {
+#	id = spain.803
+#	title = spain.803.t
+#	desc = spain.803.d
+#	picture = spr_humiliating_defeat
+#
+#	fire_only_once = yes
+#
+#	trigger = {
+#		OR = {
+#			tag = SPR
+#			tag = SPN
+#		}
+#		has_country_flag = catalan_war
+#		has_war_with = CAT
+#		OR = {
+#			surrender_progress > 0.75
+#			NOT = {
+#				controls_state = 41
+#			}
+#		}
+#		NOT = {
+#			has_war_with = SPN
+#		}
+#		NOT = {
+#			has_war_with = SPR
+#		}
+#		NOT = {
+#			has_completed_focus = SPR_republican_coup
+#		}
+#		NOT = {
+#			has_completed_focus = SPR_military_coup
+#		}
+#		NOT = {
+#			has_completed_focus = SPR_felipe_stays
+#		}
+#		NOT = {
+#			has_completed_focus = carlist_el_rey_rojo
+#		}
+#		NOT = {
+#			has_completed_focus = stalinist_factional_deadlock
+#		}
+#	}
+#
+#	mean_time_to_happen = {
+#		days = 1
+#	}
+#
+#	option = { #sign peace
+#		name = spain.803.a
+#		CAT = {
+#			transfer_state = 167
+#			transfer_state = 177
+#		}
+#		hidden_effect = {
+#			white_peace = GAL
+#			white_peace = BSQ
+#			white_peace = CAT
+#		}
+#		IF = {
+#			limit = {country_exists = SPN}
+#			SPN = {
+#				annex_country = {
+#					target = SPR
+#					transfer_troops = no
+#				}
+#			}
+#		}
+#		ELSE = {
+#			remove_ideas = {
+#		idea_SPR_subversives_organizing
+#		idea_spr_military_anger
+#		}
+#			set_country_flag = military_coup
+#			mark_focus_tree_layout_dirty = yes
+#			set_party_name = {
+#				ideology = fascist
+#				long_name = SPR_Military_Administration_long
+#				name = SPR_Military_Administration
+#			}
+#			create_country_leader = {
+#				 name = "Fulgencio Coll Bucher"
+#				 picture = Portrait_SPR_Fulgencio_Coll_Bucher.dds
+#				 ideology = francoist
+#			}
+#			set_politics = {
+#				ruling_party = fascist
+#				elections_allowed = no
+#				last_election = "1935.12.17"
+#				election_frequency = 48
+#			}
+#			add_popularity = {
+#				ideology = nationalist
+#				popularity = 0.06
+#			}
+#			add_popularity = {
+#				ideology = fascist
+#				popularity = 0.20
+#			}
+#			add_popularity = {
+#				ideology = national_bolshevik
+#				popularity = 0.15
+#			}
+#			add_popularity = {
+#				ideology = monarchist
 				popularity = -0.10
-			}
-			set_variable = {military_anger = 0}
-		}
-	}
-}
+#			}
+#			set_variable = {military_anger = 0}
+#		}
+#	}
+#}
 #Republican Spain can fight the secessionists
 country_event = {
 	id = spain.804
@@ -16321,7 +16337,12 @@ country_event = {
 			has_war_with = BSQ
 			has_war_with = CAT
 		}
-		surrender_progress > 0.75
+		OR = {
+			surrender_progress > 0.75
+			NOT = {
+				controls_state = 41
+			}
+		}
 		NOT = {
 			has_completed_focus = SPR_republican_coup
 		}

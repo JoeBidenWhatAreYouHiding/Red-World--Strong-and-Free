@@ -9566,7 +9566,7 @@ country_event = { #[ROOT.GetLeader] Offers to Restore Local Autonomy
 	}
 	
 	option = { #Normal response
-		name = Cat.210.o2 
+		name = cat.210.o2 
 		hidden_effect = {
 			country_event = {
 				id = cat.214
@@ -16019,6 +16019,16 @@ country_event = { #Loyalist Forces Defeated in Girona
 				id = cat.295
 				days = 4
 			}
+			every_country = {
+				limit = {
+					has_idea = idea_eu_member
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = CAT
+					value = 0
+				}
+			}
 		}
 	}
 }
@@ -16081,6 +16091,10 @@ country_event = { #CNT Militias Rotate Off the Frontlines in Increasing Numbers
 	trigger = {
 		has_war = yes
 		tag = CAT
+		OR = {
+			has_completed_focus = CAT_call_the_eu
+			has_completed_focus = CAT_rally_united_front
+		}
 		check_variable = {
 			var = catalonia_unity_variable
 			value = 2
@@ -16398,6 +16412,16 @@ country_event = { #CNT Takes up Mantle as 'Masters of Catalonia'
 				defense_skill=1
 				planning_skill=1
 				logistics_skill=1
+			}
+			every_country = {
+				limit = {
+					has_idea = idea_eu_member
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = CAT
+					value = 0
+				}
 			}
 		}
 	}
@@ -19029,6 +19053,16 @@ country_event = { #CNT Declares Assumption of Responsibility for the Catalan Nat
 			remove_ideas = idea_cat_street_politics_as_means_and_end
 			remove_ideas = idea_cat_street_politics_as_means_and_end_2
 			remove_ideas = idea_cat_public_term_restrictions
+			every_country = {
+				limit = {
+					has_idea = idea_eu_member
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = CAT
+					value = 0
+				}
+			}
 		}
 		add_ideas = idea_cat_red_black_terror
 		add_ideas = idea_cat_uncoordinated_redistribution
@@ -22402,6 +22436,20 @@ country_event = {
 		name = cat_diplo.64.o1
 		white_peace = FRA
 		transfer_state = 663
+		every_country = {
+			limit = {
+				is_in_faction_with = CAT
+				has_war_with = FRA
+			}
+			white_peace = FRA
+		}
+		every_country = {
+			limit = {
+				is_in_faction_with = FRA
+				has_war_with = CAT
+			}
+			white_peace = CAT
+		}
 	}
 }
 #france refuses peace
@@ -22416,6 +22464,11 @@ country_event = {
 	option = {
 		name = cat_diplo.65.o1
 		FRA = {
+			remove_ideas = {
+				idea_cat_catalan_french_border_dispute
+			}
+		}
+		CAT = {
 			remove_ideas = {
 				idea_cat_catalan_french_border_dispute
 			}
@@ -22438,6 +22491,11 @@ country_event = {
 				idea_cat_catalan_french_border_dispute
 			}
 		}
+		CAT = {
+			remove_ideas = {
+				idea_cat_catalan_french_border_dispute
+			}
+		}
 	}
 }
 #France agrees to peace after catalans surrender
@@ -22452,6 +22510,20 @@ country_event = {
 	option = {
 		name = cat_diplo.67.o1
 		white_peace = FRA
+		every_country = {
+			limit = {
+				is_in_faction_with = CAT
+				has_war_with = FRA
+			}
+			white_peace = FRA
+		}
+		every_country = {
+			limit = {
+				is_in_faction_with = FRA
+				has_war_with = CAT
+			}
+			white_peace = CAT
+		}
 	}
 }
 #cnt-fai demands integration of syndicalist spain

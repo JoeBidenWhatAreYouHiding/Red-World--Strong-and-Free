@@ -534,20 +534,19 @@ country_event = { #South Africa Surrenders Namibia
 		remove_ideas = idea_nam_civil_war_swp
 		SWP = {
 		drop_cosmetic_tag = yes
-		leave_faction = yes
+		dismantle_faction = yes
 		white_peace = {
 				tag = SAF
 			}
 		}
 		ANG = {
 			remove_ideas = idea_nam_civil_war
-			leave_faction = yes
 			white_peace = {
 				tag = SAF
 			}
 		}
 		SAF = {
-		leave_faction = yes
+		dismantle_faction = yes
 		}
 		every_country = {
 		    limit = {
@@ -754,17 +753,16 @@ country_event = { #South Africa Surrenders Namibia
 		remove_ideas = idea_nam_civil_war_cub
 		}
 		SWP = {
-		leave_faction = yes
+		dismantle_faction = yes
 		remove_ideas = idea_nam_civil_war_swp
 		drop_cosmetic_tag = yes
 		}
 		ANG = {
 			clr_country_flag = cuba_angola_supports_war_flag
 			remove_ideas = idea_nam_civil_war
-			leave_faction = yes
 		}
 		SAF = {
-		leave_faction = yes
+		dismantle_faction = yes
 		}
 		every_country = {
 		    limit = {
@@ -1010,12 +1008,11 @@ country_event = { #Angola accpets
 		leave_faction = yes
 		}
 		SAF = {
-		leave_faction = yes
+		dismantle_faction = yes
 		}
 		NAM = {
 		white_peace = ANG
 		remove_ideas = idea_nam_civil_war
-		leave_faction = yes
 		annex_country = {
 		target = SWP
 		transfer_troops = no
@@ -1106,12 +1103,20 @@ country_event = { #Defeat in Namibia?, cuba
 		remove_ideas = idea_nam_civil_war_cub
 		white_peace = SAF
 		white_peace = NAM
+		if = {
+			limit = {
+				CUB = {
+					is_in_faction_with = SWP
+				}
+			}
+			leave_faction = yes
+		}
 		}
 		SAF = {
 		country_event = { id = namibia_war.27 days = 1 }
 		puppet = NAM
 		remove_ideas = idea_nam_civil_war
-		leave_faction = yes
+		dismantle_faction = yes
 		add_political_power = 100
 		add_popularity = {
 			ideology = ROOT
@@ -1132,7 +1137,6 @@ country_event = { #Defeat in Namibia?, cuba
 		white_peace = CUB
 		white_peace = ANG
 		remove_ideas = idea_nam_civil_war
-		leave_faction = yes
 		annex_country = {
 		target = SWP
 		transfer_troops = no
@@ -1367,7 +1371,7 @@ country_event = { #Angola accepts peace, for SAF
 		leave_faction = yes
 		}
 		SAF = {
-		leave_faction = yes
+		dismantle_faction = yes
 		}
 		CUB = {
 		white_peace = ANG
@@ -1381,7 +1385,6 @@ country_event = { #Angola accepts peace, for SAF
         }
 		white_peace = ANG
 		remove_ideas = idea_nam_civil_war
-		leave_faction = yes
 		annex_country = {
 		target = SWP
 		transfer_troops = no
@@ -1560,7 +1563,7 @@ country_event = { #SAF accepts peace, for ANG
 		clr_country_flag = cuba_war_with_south_africa_flag
 		}
 		SWP = {
-		leave_faction = yes
+		dismantle_faction = yes
 		white_peace = SAF
 		white_peace = CUB
 		remove_ideas = idea_nam_civil_war
@@ -1574,12 +1577,11 @@ country_event = { #SAF accepts peace, for ANG
 		ANG = {
 			clr_country_flag = cuba_angola_supports_war_flag
 			remove_ideas = idea_nam_civil_war
-			leave_faction = yes
 			white_peace = SAF
 			white_peace = CUB
 		}
 		SAF = {
-		leave_faction = yes
+		dismantle_faction = yes
 		remove_ideas = idea_nam_civil_war
 		white_peace = SWP
 		white_peace = ANG
@@ -1709,28 +1711,12 @@ country_event = { #event for the case that players go total war so factions aren
 	
 	option = {
 		name = namibia_war.999.o1
-		ANG = {
-		if = {
-		limit = {
-		is_in_faction = yes
-				}
-		leave_faction = yes
-			}
-		}
 		SAF = {
 		if = {
 		limit = {
 		is_in_faction = yes
 				}
-		leave_faction = yes
-			}
-		}
-		NAM = {
-		if = {
-		limit = {
-		is_in_faction = yes
-				}
-		leave_faction = yes
+		dismantle_faction = yes
 			}
 		}
 		SWP = {
@@ -1738,7 +1724,7 @@ country_event = { #event for the case that players go total war so factions aren
 		limit = {
 		is_in_faction = yes
 				}
-		leave_faction = yes
+		dismantle_faction = yes
 			}
 		}
 	}
