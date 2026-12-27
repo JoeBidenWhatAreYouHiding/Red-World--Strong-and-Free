@@ -1141,3 +1141,28 @@ joining_rule_nam_only = {
 		has_country_flag = non_aligned_movement_flag
 	}
 }
+
+joining_rule_syndicalists_only = {
+	type = joining_rules
+	ai_will_do = {
+		base = 0
+	}
+	available = {
+		OR = {
+			has_government = revolutionary_socialist
+			has_government = moderate_socialist
+			has_government = new_democrat
+		}
+	}
+	trigger = {
+		OR = {
+			has_government = revolutionary_socialist
+			has_government = moderate_socialist
+			has_government = new_democrat
+		}
+		IF = {
+			limit = { NOT = { has_rule = can_join_opposite_factions } }
+			has_government = FROM
+		}
+	}
+}

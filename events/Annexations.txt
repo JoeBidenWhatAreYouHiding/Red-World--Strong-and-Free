@@ -4157,7 +4157,7 @@ country_event = { #Catalonia
 						}
 					}
 				}
-				add_claim_by = CAT
+				remove_claim_by = CAT
 			}
 		}
 	}
@@ -4184,6 +4184,16 @@ country_event = { #Catalonia
 					}
 					NOT = {
 						has_completed_focus = SPR_a_confederate_spain
+					}
+				}
+				NOT = {
+					AND = {
+						tag = BSQ
+						OR = {
+							has_government = national_bolshevik
+							has_government = communist
+							has_government = revolutionary_socialist
+						}
 					}
 				}
 			}
@@ -4387,6 +4397,15 @@ country_event = { #Catalonia
 		puppet = CAT
 		hidden_effect = {
 			CAT = {
+				load_focus_tree = generic_focus	
+				add_popularity = {
+				ideology = communist
+				popularity = 0.35
+				}
+			}
+		}
+		hidden_effect = {
+			CAT = {
 				set_politics = {
 					ruling_party = communist
 				}
@@ -4474,6 +4493,11 @@ country_event = { #Central America
 		}
 		ai_chance = {
 			base = 100
+		}
+		hidden_effect = {
+		CEA = {
+		drop_cosmetic_tag = yes
+			}
 		}
 		every_state = {
 			limit = {
@@ -5842,6 +5866,21 @@ country_event = { #Czechoslovakia
 			}
 			CZE = {
 				set_cosmetic_tag = CZE_revnazi_puppet
+				CZE_tomas_vandas = {
+					add_country_leader_role = {
+						promote_leader = yes		
+						country_leader={
+							ideology=revolutionary_nazi
+							expire="1.1.1.1"
+							id=-1
+						}
+					}
+				}
+				set_party_name = {
+					ideology = national_bolshevik
+					name = "Party of Social Justice - R"
+					long_name = "Workers Party's of Social Justice - Revolutionaries"
+				}
 			}
 		}
 		set_country_flag = CZE_balkanize
@@ -10014,6 +10053,14 @@ country_event = { #Iceland
 		ai_chance = {
 			base = 100
 		}
+		trigger = {
+			NOT = {
+				AND = {
+					tag = CAT
+					has_country_leader_ideology = revolutionary_nazi
+				}
+			}
+		}
 		every_state = {
 			limit = {
 				is_core_of = ICE
@@ -10028,6 +10075,53 @@ country_event = { #Iceland
 			}
 		}
 		puppet = ICE
+	}
+
+	option = { #revnazi puppet
+		name = annex.revnazi.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			AND = {
+				tag = CAT
+				has_country_leader_ideology = revolutionary_nazi
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = ICE
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			ICE = {
+				transfer_state = PREV
+			}
+		}
+		puppet = ICE
+		hidden_effect = {
+			ICE = {
+				set_cosmetic_tag = ICE_revnazi_puppet
+				set_party_name = {
+					ideology = national_bolshevik
+					name = "Resistance Movement"
+					long_name = "Iceland Resistance Movement"
+				}
+				ICE_arnar_styr_bjornsson = {
+					add_country_leader_role = {
+						promote_leader = yes		
+						country_leader={
+							ideology =revolutionary_nazi
+							expire="1.1.1.1"
+							id=-1
+						}
+					}
+				}
+			}
+		}
 	}
 
 	option = { #annex
@@ -10302,6 +10396,14 @@ country_event = { #Ireland
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -10411,6 +10513,14 @@ country_event = { #Ireland
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -10424,6 +10534,57 @@ country_event = { #Ireland
 			}
 			ENG = {
 				transfer_state = PREV
+			}
+		}
+	}
+
+	option = { #eta puppet
+		name = annex.eta.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			tag = BSQ
+			OR = {
+				has_government = national_bolshevik
+				has_government = revolutionary_socialist
+				has_government = communist
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = IRE
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			IRE = {
+				transfer_state = PREV
+			}
+		}
+		puppet = IRE
+		hidden_effect = {
+			IRE = {
+				set_politics = {
+					ruling_party = national_bolshevik
+				}
+				set_party_name = {
+					ideology = national_bolshevik
+					name = "CIRA"
+					long_name = "Continuity Irish Republican Army"
+				}
+				IRE_Des_Dalton_masked = {
+					add_country_leader_role = {
+						promote_leader = yes		
+						country_leader={
+							ideology = revolutionary_junta
+							expire="1.1.1.1"
+							id=-1
+						}
+					}
+				}
 			}
 		}
 	}
@@ -12333,7 +12494,6 @@ country_event = { #Libya
 			every_state = {
 				limit = {
 					OR = {
-						is_core_of = LBA
 						is_core_of = GNS
 						is_core_of = FAL
 						is_core_of = ISL
@@ -12353,12 +12513,15 @@ country_event = { #Libya
 						}
 					}
 				}
-				remove_core_of = LBA
 				remove_core_of = GNS
 				remove_core_of = FAL
 				remove_core_of = ISL
 				remove_core_of = RAL
 				remove_core_of = ACS
+				add_core_of = LBA
+			}
+			LBA = {
+				drop_cosmetic_tag = yes
 			}
 		}
 	}
@@ -12369,7 +12532,6 @@ country_event = { #Libya
 			base = 100
 		}
 		trigger = {
-			has_government = national_bolshevik
 			NOT = {
 				UAR = {
 					OR = {
@@ -12381,22 +12543,13 @@ country_event = { #Libya
 		}
 		every_state = {
 			limit = {
+				is_core_of = LBA
+				is_owned_by = ROOT
 				NOT = {
-					is_core_of = LBA
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+					is_core_of = TUN
 				}
-				is_in_array = {
-					array = LBA_starting_cores
-					value = THIS
-				}
-				NOT = {
-					is_in_array = {
-						array = TUN_starting_cores
-						value = THIS
-					}
-				}
-			}
-			hidden_effect = {
-				add_core_of = LBA
 			}
 			LBA = {
 				transfer_state = PREV
@@ -12405,227 +12558,8 @@ country_event = { #Libya
 		puppet = LBA
 	}
 
-	option = { #puppet GNS
-		name = annex.125.o2
-		ai_chance = {
-			base = 100
-		}
-		trigger = {
-			OR = {
-				has_government = national_conservative
-				has_government = centrist
-				has_government = liberal
-				has_government = new_democrat
-				has_government = moderate_socialist
-			}
-			NOT = {
-				UAR = {
-					OR = {
-						is_puppet_of = ROOT
-						is_in_faction_with = ROOT
-					}
-				}
-			}
-		}
-		every_state = {
-			limit = {
-				NOT = {
-					is_core_of = GNS
-				}
-				is_in_array = {
-					array = LBA_starting_cores
-					value = THIS
-				}
-				NOT = {
-					is_in_array = {
-						array = TUN_starting_cores
-						value = THIS
-					}
-				}
-			}
-			hidden_effect = {
-				add_core_of = GNS
-			}
-			GNS = {
-				transfer_state = PREV
-			}
-		}
-		puppet = GNS
-	}
-
-	option = { #puppet FAL
-		name = annex.125.o3
-		ai_chance = {
-			base = 100
-		}
-		trigger = {
-			OR = {
-				has_government = nationalist
-				has_government = monarchist
-			}
-			NOT = {
-				UAR = {
-					OR = {
-						is_puppet_of = ROOT
-						is_in_faction_with = ROOT
-					}
-				}
-			}
-		}
-		every_state = {
-			limit = {
-				NOT = {
-					is_core_of = FAL
-				}
-				is_in_array = {
-					array = LBA_starting_cores
-					value = THIS
-				}
-				NOT = {
-					is_in_array = {
-						array = TUN_starting_cores
-						value = THIS
-					}
-				}
-			}
-			hidden_effect = {
-				add_core_of = FAL
-			}
-			FAL = {
-				transfer_state = PREV
-			}
-		}
-		puppet = FAL
-	}
-
-	option = { #puppet ISL
-		name = annex.125.o4
-		ai_chance = {
-			base = 100
-		}
-		trigger = {
-			has_government = fascist
-			NOT = {
-				UAR = {
-					OR = {
-						is_puppet_of = ROOT
-						is_in_faction_with = ROOT
-					}
-				}
-			}
-		}
-		every_state = {
-			limit = {
-				NOT = {
-					is_core_of = ISL
-				}
-				is_in_array = {
-					array = LBA_starting_cores
-					value = THIS
-				}
-				NOT = {
-					is_in_array = {
-						array = TUN_starting_cores
-						value = THIS
-					}
-				}
-			}
-			hidden_effect = {
-				add_core_of = ISL
-			}
-			ISL = {
-				transfer_state = PREV
-			}
-		}
-		puppet = ISL
-	}
-
-	option = { #puppet RAL
-		name = annex.125.o5
-		ai_chance = {
-			base = 100
-		}
-		trigger = {
-			has_government = communist
-			NOT = {
-				UAR = {
-					OR = {
-						is_puppet_of = ROOT
-						is_in_faction_with = ROOT
-					}
-				}
-			}
-		}
-		every_state = {
-			limit = {
-				NOT = {
-					is_core_of = RAL
-				}
-				is_in_array = {
-					array = LBA_starting_cores
-					value = THIS
-				}
-				NOT = {
-					is_in_array = {
-						array = TUN_starting_cores
-						value = THIS
-					}
-				}
-			}
-			hidden_effect = {
-				add_core_of = RAL
-			}
-			RAL = {
-				transfer_state = PREV
-			}
-		}
-		puppet = RAL
-	}
-
-	option = { #puppet ACS
-		name = annex.125.o6
-		ai_chance = {
-			base = 100
-		}
-		trigger = {
-			has_government = revolutionary_socialist
-			NOT = {
-				UAR = {
-					OR = {
-						is_puppet_of = ROOT
-						is_in_faction_with = ROOT
-					}
-				}
-			}
-		}
-		every_state = {
-			limit = {
-				NOT = {
-					is_core_of = ACS
-				}
-				is_in_array = {
-					array = LBA_starting_cores
-					value = THIS
-				}
-				NOT = {
-					is_in_array = {
-						array = TUN_starting_cores
-						value = THIS
-					}
-				}
-			}
-			hidden_effect = {
-				add_core_of = ACS
-			}
-			ACS = {
-				transfer_state = PREV
-			}
-		}
-		puppet = ACS
-	}
-
 	option = { #give to UAR
-		name = annex.125.o7
+		name = annex.125.o2
 		ai_chance = {
 			base = 100
 		}
@@ -12642,23 +12576,34 @@ country_event = { #Libya
 		}
 		every_state = {
 			limit = {
+				OR = {
+					is_core_of = LBA
+					is_core_of = GNS
+					is_core_of = FAL
+					is_core_of = ISL
+					is_core_of = RAL
+					is_core_of = ACS
+				}
+				NOT = {
+					is_core_of = TUN
+				}
 				NOT = {
 					is_core_of = LBA
-				}
-				is_in_array = {
-					array = LBA_starting_cores
-					value = THIS
-				}
-				NOT = {
-					is_in_array = {
-						array = TUN_starting_cores
-						value = THIS
-					}
 				}
 			}
 			hidden_effect = {
 				add_core_of = LBA
-				add_core_of = UAR
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = LBA
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+					is_core_of = TUN
+				}
 			}
 			UAR = {
 				transfer_state = PREV
@@ -12668,7 +12613,7 @@ country_event = { #Libya
 	}
 
 	option = { #annex
-		name = annex.125.o8
+		name = annex.125.o3
 		ai_chance = {
 			base = 0
 		}
@@ -16726,8 +16671,11 @@ country_event = { #Pacific Coast America
 		every_state = {
 			limit = {
 				is_core_of = PCA
-				NOT = {
-					is_core_of = CSD
+				OR = {
+					NOT = {
+						is_core_of = CSD
+					}
+					state = 1015 #lazy fix for Northern California state
 				}
 				is_owned_by = ROOT
 				NOT = {
@@ -19714,6 +19662,14 @@ country_event = { #Scotland
 					has_country_leader_ideology = revolutionary_nazi
 					tag = CAT
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -19753,6 +19709,16 @@ country_event = { #Scotland
 		trigger = {
 			NOT = {
 				tag = ENG
+			}
+			NOT = {
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 			ENG = {
 				OR = {
@@ -19820,6 +19786,57 @@ country_event = { #Scotland
 						promote_leader = yes		
 						country_leader={
 							ideology=revolutionary_nazi
+							expire="1.1.1.1"
+							id=-1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = { #eta puppet
+		name = annex.eta.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			tag = BSQ
+			OR = {
+				has_government = national_bolshevik
+				has_government = revolutionary_socialist
+				has_government = communist
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = SCO
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			SCO = {
+				transfer_state = PREV
+			}
+		}
+		puppet = SCO
+		hidden_effect = {
+			SCO = {
+				set_politics = {
+					ruling_party = revolutionary_socialist
+				}
+				set_party_name = {
+					ideology = revolutionary_socialist
+					name = "SSY"
+					long_name = "Scottish Socialist Youth"
+				}
+				SCO_scottish_socialist_youth = {
+					add_country_leader_role = {
+						promote_leader = yes		
+						country_leader={
+							ideology = left_wing_nationalism
 							expire="1.1.1.1"
 							id=-1
 						}
@@ -21535,6 +21552,14 @@ country_event = { #Spain
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -21630,6 +21655,14 @@ country_event = { #Spain
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -21723,6 +21756,14 @@ country_event = { #Spain
 				AND = {
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
+				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
 				}
 			}
 		}
@@ -21952,6 +21993,81 @@ country_event = { #Spain
 			load_focus_tree = generic_focus
 		}
 		set_country_flag = SPR_balkanize
+	}
+
+	option = { #eta puppet
+		name = annex.eta.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			tag = BSQ
+			OR = {
+				has_government = national_bolshevik
+				has_government = revolutionary_socialist
+				has_government = communist
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = SPR
+				NOT = {
+					is_core_of = BSQ
+					is_core_of = CAT
+					is_claimed_by = CAT
+					is_core_of = GAL
+					is_core_of = ATA
+					is_core_of = ALU
+					is_core_of = CCM
+					is_core_of = EQG
+					is_core_of = CAI
+					is_core_of = ANA
+				}
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			SPR = {
+				transfer_state = PREV
+			}
+		}
+		puppet = SPR
+		hidden_effect = {
+			SPR = {
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = SPR_thirdrep
+				remove_ideas = idea_spr_felipe_vi
+				remove_ideas = idea_spr_carlos_javier_i
+				remove_ideas = idea_spr_enrique_v
+				remove_ideas = idea_spr_leonor_i_kid
+				remove_ideas = idea_spr_leonor_i_adult
+				load_focus_tree = generic_focus
+			}
+			set_country_flag = SPR_balkanize
+			set_country_flag = SPR_balkanize_2
+			SPR = {
+				set_politics = {
+					ruling_party = communist
+				}
+				set_party_name = {
+					ideology = communist
+					name = "GRAPO"
+					long_name = "First of October Anti-Fascist Resistance Groups"
+				}
+				SPR_Fernando_Silva_Sande = {
+					add_country_leader_role = {
+						promote_leader = yes		
+						country_leader={
+							ideology = stalinist
+							expire="1.1.1.1"
+							id=-1
+						}
+					}
+				}
+			}
+		}
 	}
 
 	option = { #annex
@@ -25122,6 +25238,37 @@ country_event = { #Ulster
 					}
 				}
 			}
+			OR = {
+				NOT = {
+					AND = {
+						tag = BSQ
+						OR = {
+							has_government = national_bolshevik
+							has_government = revolutionary_socialist
+							has_government = communist
+						}
+					}
+				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+					NOT = {
+						IRE = {
+							OR = {
+								is_puppet_of = BSQ
+								is_in_faction_with = BSQ
+							}
+						}
+					}
+					NOT = {
+						owns_state = 113
+					}
+				}
+			}
 		}
 		every_state = {
 			limit = {
@@ -25189,6 +25336,14 @@ country_event = { #Ulster
 				AND = {
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
+				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
 				}
 			}
 		}
@@ -25460,6 +25615,14 @@ country_event = { #United Kingdom
 						has_country_leader_ideology = revolutionary_nazi
 					}
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -25566,6 +25729,14 @@ country_event = { #United Kingdom
 						has_country_leader_ideology = revolutionary_nazi
 					}
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -25594,7 +25765,14 @@ country_event = { #United Kingdom
 					name = ENG_revolutionary_socialist_party
 				}
 				ENG_george_galloway = {
-					promote_character = yes
+					add_country_leader_role = {
+					promote_leader = yes
+					country_leader={
+					ideology=trotskyist
+					expire="1.1.1.1"
+					id=-1
+						}
+					}
 				}
 			}
 		}
@@ -25856,6 +26034,59 @@ country_event = { #United Kingdom
 					name = "Solidarity Federation"
 				}
 				set_cosmetic_tag = ENG_ansynd
+			}
+		}
+	}
+
+	option = { #eta puppet
+		name = annex.eta.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			tag = BSQ
+			OR = {
+				has_government = national_bolshevik
+				has_government = revolutionary_socialist
+				has_government = communist
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = ENG
+				NOT = {
+					is_core_of = SCO
+					is_core_of = WAL
+				}
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			ENG = {
+				transfer_state = PREV
+			}
+		}
+		puppet = ENG
+		custom_effect_tooltip = AnnexDec_remove_monarchs
+		hidden_effect = {
+			ENG = {
+				set_cosmetic_tag = ENG_Republic
+				load_focus_tree = generic_focus
+				remove_ideas = idea_queen_elizabeth_ii
+				remove_ideas = idea_queen_elizabeth_humiliated
+				remove_ideas = idea_king_charles_third
+				remove_ideas = idea_king_william_fifth
+				remove_ideas = idea_king_edward_ix_andrew
+				remove_ideas = idea_king_edward_ix_edward
+			}
+			set_country_flag = ENG_balkanize
+			ENG = {
+				set_politics = {
+					ruling_party = communist
+				}
+				promote_character = ENG_seumas_milne
 			}
 		}
 	}
@@ -26539,7 +26770,7 @@ country_event = { #Uzbekistan
 	}
 
 	option = { #Liberate Karakalpakstan
-		name = annex.267.02
+		name = annex.267.o2
 		trigger = {
 			OR = {
 				AND = {
@@ -27009,6 +27240,16 @@ country_event = { #Wales
 					}
 				}
 			}
+			NOT = {
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = communist
+						has_government = revolutionary_socialist
+					}
+				}
+			}
 		}
 		every_state = {
 			limit = {
@@ -27034,6 +27275,16 @@ country_event = { #Wales
 		trigger = {
 			NOT = {
 				tag = ENG
+			}
+			NOT = {
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = communist
+						has_government = revolutionary_socialist
+					}
+				}
 			}
 			ENG = {
 				OR = {
@@ -27063,6 +27314,58 @@ country_event = { #Wales
 			}
 			ENG = {
 				transfer_state = PREV
+			}
+		}
+	}
+
+	option = { #eta puppet
+		name = annex.eta.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			tag = BSQ
+			OR = {
+				has_government = national_bolshevik
+				has_government = revolutionary_socialist
+				has_government = communist
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = WAL
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			WAL = {
+				transfer_state = PREV
+			}
+		}
+		puppet = WAL
+		hidden_effect = {
+			WAL = {
+				set_cosmetic_tag = Wal_eta
+				set_politics = {
+					ruling_party = revolutionary_socialist
+				}
+				set_party_name = {
+					ideology = revolutionary_socialist
+					name = "Meibion Glyndŵr"
+					long_name = "Sons of Glyndŵr"
+				}
+				WAL_Sion_Aubrey_Roberts = {
+					add_country_leader_role = {
+						promote_leader = yes		
+						country_leader={
+							ideology = left_wing_nationalism
+							expire="1.1.1.1"
+							id=-1
+						}
+					}
+				}
 			}
 		}
 	}
@@ -29034,6 +29337,14 @@ country_event = { #Galicia
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = communist
+						has_government = revolutionary_socialist
+					}
+				}
 			}
 			OR = {
 				AND = {
@@ -29110,6 +29421,14 @@ country_event = { #Galicia
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = communist
+						has_government = revolutionary_socialist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -29149,6 +29468,14 @@ country_event = { #Galicia
 				AND = {
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
+				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = communist
+						has_government = revolutionary_socialist
+					}
 				}
 			}
 		}
@@ -29262,6 +29589,58 @@ country_event = { #Galicia
 					elections_allowed = no
 					last_election = "1935.12.17"
 					election_frequency = 48
+				}
+			}
+		}
+	}
+
+	option = { #eta puppet
+		name = annex.eta.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			tag = BSQ
+			OR = {
+				has_government = national_bolshevik
+				has_government = revolutionary_socialist
+				has_government = communist
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = GAL
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			GAL = {
+				transfer_state = PREV
+			}
+		}
+		puppet = GAL
+		hidden_effect = {
+			GAL = {
+				load_focus_tree = generic_focus
+				set_politics = {
+					ruling_party = revolutionary_socialist
+				}
+				set_party_name = {
+					ideology = revolutionary_socialist
+					name = "Army of the Free"
+					long_name = "Guerilla Army of the Free Galician People"
+				}
+				GAL_Anton_Arias_Curto = {
+					add_country_leader_role = {
+						promote_leader = yes		
+						country_leader={
+							ideology = left_wing_nationalism
+							expire="1.1.1.1"
+							id=-1
+						}
+					}
 				}
 			}
 		}
@@ -30334,6 +30713,14 @@ country_event = { #Asturias
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 			OR = {
 				AND = {
@@ -30397,6 +30784,14 @@ country_event = { #Asturias
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -30437,6 +30832,14 @@ country_event = { #Asturias
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -30450,6 +30853,59 @@ country_event = { #Asturias
 			}
 			SPN = {
 				transfer_state = PREV
+			}
+		}
+	}
+
+	option = { #eta puppet
+		name = annex.eta.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			AND = {
+				tag = BSQ
+				OR = {
+					has_government = national_bolshevik
+					has_government = revolutionary_socialist
+					has_government = communist
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = ATA
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			ATA = {
+				transfer_state = PREV
+			}
+		}
+		puppet = ATA
+		hidden_effect = {
+			ATA = {
+				set_politics = {
+					ruling_party = revolutionary_socialist
+				}
+				set_party_name = {
+					ideology = revolutionary_socialist
+					name = "Darréu"
+					long_name = "Right now - Youth of the Socialist Left"
+				}
+				ATA_Darreu = {
+					add_country_leader_role = {
+						promote_leader = yes		
+						country_leader={
+							ideology = left_wing_nationalism
+							expire="1.1.1.1"
+							id=-1
+						}
+					}
+				}
 			}
 		}
 	}
@@ -30481,6 +30937,14 @@ country_event = { #Andalusia
 				AND = {
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
+				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
 				}
 			}
 			OR = {
@@ -30545,6 +31009,14 @@ country_event = { #Andalusia
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -30585,6 +31057,14 @@ country_event = { #Andalusia
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -30598,6 +31078,59 @@ country_event = { #Andalusia
 			}
 			SPN = {
 				transfer_state = PREV
+			}
+		}
+	}
+
+	option = { #eta puppet
+		name = annex.eta.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			AND = {
+				tag = BSQ
+				OR = {
+					has_government = national_bolshevik
+					has_government = revolutionary_socialist
+					has_government = communist
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = ALU
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			ALU = {
+				transfer_state = PREV
+			}
+		}
+		puppet = ALU
+		hidden_effect = {
+			ALU = {
+				set_politics = {
+					ruling_party = revolutionary_socialist
+				}
+				set_party_name = {
+					ideology = revolutionary_socialist
+					name = "Andalucista Youth"
+					long_name = "Andalucista Youth"
+				}
+				ALU_juventuds_andalucistas = {
+					add_country_leader_role = {
+						promote_leader = yes		
+						country_leader={
+							ideology = left_wing_nationalism
+							expire="1.1.1.1"
+							id=-1
+						}
+					}
+				}
 			}
 		}
 	}
@@ -31536,6 +32069,14 @@ country_event = { #Canary Islands
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 			OR = {
 				AND = {
@@ -31599,6 +32140,14 @@ country_event = { #Canary Islands
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -31639,6 +32188,14 @@ country_event = { #Canary Islands
 					tag = CAT
 					has_country_leader_ideology = revolutionary_nazi
 				}
+				AND = {
+					tag = BSQ
+					OR = {
+						has_government = national_bolshevik
+						has_government = revolutionary_socialist
+						has_government = communist
+					}
+				}
 			}
 		}
 		every_state = {
@@ -31652,6 +32209,44 @@ country_event = { #Canary Islands
 			}
 			SPN = {
 				transfer_state = PREV
+			}
+		}
+	}
+
+	option = { #eta puppet
+		name = annex.eta.option
+		ai_chance = {
+			base = 100
+		}
+		trigger = {
+			AND = {
+				tag = BSQ
+				OR = {
+					has_government = national_bolshevik
+					has_government = revolutionary_socialist
+					has_government = communist
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = CAI
+				is_owned_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+			CAI = {
+				transfer_state = PREV
+			}
+		}
+		puppet = CAI
+		hidden_effect = {
+			CAI = {
+				set_politics = {
+					ruling_party = national_bolshevik
+				}
 			}
 		}
 	}
