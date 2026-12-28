@@ -6194,7 +6194,7 @@ country_event = {
 
 ### 2015 Elections Stuff ###
 
-#Liberal Primarty
+#Liberal Leadership Election
 country_event = {
 	id = rw_canada.197
 	title = rw_canada.197.t
@@ -6374,7 +6374,7 @@ country_event = {
 	}
 }
 
-#NDP Primarty
+#NDP Leadership Election
 country_event = {
 	id = rw_canada.198
 	title = rw_canada.198.t
@@ -6414,7 +6414,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -6454,7 +6457,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -6491,7 +6497,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -6528,7 +6537,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -6552,7 +6564,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -6576,7 +6591,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -6602,7 +6620,7 @@ country_event = {
 	}
 }
 
-#PC Primarty
+#PC Leadership Election
 country_event = {
 	id = rw_canada.199
 	title = rw_canada.199.t
@@ -9284,9 +9302,166 @@ country_event = {
 	}
 }
 
+#Jobs Health
+country_event = {
+	id = rw_canada.237
+	title = rw_canada.237.t
+	desc = rw_canada.237.d
+	picture = trump_dead
+
+	is_triggered_only = yes
+	
+	trigger = {
+		has_country_leader = {
+			name = "Steve Jobs"
+			ruling_only = yes
+		}
+	}
+	
+	option = { #Nah
+		name = rw_canada.237.o1
+		hidden_effect = {
+			country_event = {
+				id = rw_canada.238
+				days = 70
+				random_days = 40
+			}
+			CAN_steve_jobs = {
+				set_portraits = {
+					civilian = { large = "gfx/leaders/CAN/Portrait_CAN_Steve_Jobs_Cancer.png" }
+				}
+			}
+		}
+	}
+	
+	option = { #Get Help
+		name = rw_canada.237.o2
+		hidden_effect = {
+			country_event = {
+				id = can_flavour.57
+				days = 70
+				random_days = 40
+			}
+		}
+	}
+}
+
+#Jobs Death
+country_event = {
+	id = rw_canada.238
+	title = rw_canada.238.t
+	desc = rw_canada.238.d
+	picture = trump_dead
+
+	is_triggered_only = yes
+	
+	trigger = {
+		has_country_leader = {
+			name = "Steve Jobs"
+			ruling_only = yes
+		}
+	}
+	
+	option = { #MarkkkKKKarney
+		name = rw_canada.238.o1
+		if = {
+			limit = { has_government = centrist }
+			CAN_mark_carney = {
+				add_country_leader_role = {
+					country_leader = {
+						expire = "1.1.1.1"
+						ideology = liberal_conservative
+						traits = { }
+					}
+				}
+				promote_character = liberal_conservative
+			}
+		}
+		else = {
+			CAN_mark_carney = {
+				promote_character = social_liberal
+			}
+		}
+	}
+	
+	option = { #Tim Apple
+		name = rw_canada.238.o2
+		if = {
+			limit = { has_government = centrist }
+			CAN_tim_cook = {
+				promote_character = idemocracy
+			}
+		}
+		else = {
+			CAN_tim_cook = {
+				add_country_leader_role = {
+					country_leader = {
+						expire = "1.1.1.1"
+						ideology = liberal_idemocracy
+						traits = { }
+					}
+				}
+				promote_character = liberal_idemocracy
+			}
+		}
+	}
+	
+	option = { #Bob Iger
+		name = rw_canada.238.o3
+		if = {
+			limit = { has_government = centrist }
+			CAN_bob_iger = {
+				add_country_leader_role = {
+					country_leader = {
+						expire = "1.1.1.1"
+						ideology = idemocracy
+						traits = { }
+					}
+				}
+				promote_character = idemocracy
+			}
+		}
+		else = {
+			CAN_bob_iger = {
+				promote_character = managerial_liberalism
+			}
+		}
+	}
+	
+	option = { #Watch Blackberry by Matt Johnson seriously
+		name = rw_canada.238.o4
+		if = {
+			limit = { has_government = centrist }
+			CAN_mike_lazaridis = {
+				add_country_leader_role = {
+					country_leader = {
+						expire = "1.1.1.1"
+						ideology = liberal_conservative
+						traits = { }
+					}
+				}
+				promote_character = liberal_conservative
+			}
+		}
+		else = {
+			CAN_mike_lazaridis = {
+				add_country_leader_role = {
+					country_leader = {
+						expire = "1.1.1.1"
+						ideology = social_liberal
+						traits = { }
+					}
+				}
+				promote_character = social_liberal
+			}
+		}
+	}
+	
+}
+
 ### 2019 Elections Stuff ###
 
-#Liberal Primarty
+#Liberal Leadership Election
 country_event = {
 	id = rw_canada.296
 	title = rw_canada.296.t
@@ -9349,7 +9524,7 @@ country_event = {
 	}
 }
 
-#Liberal Primarty
+#Liberal Leadership Election
 country_event = {
 	id = rw_canada.297
 	title = rw_canada.297.t
@@ -9495,7 +9670,7 @@ country_event = {
 	}
 }
 
-#NDP Primarty
+#NDP Leadership Election
 country_event = {
 	id = rw_canada.298
 	title = rw_canada.298.t
@@ -9536,7 +9711,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -9573,7 +9751,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -9610,7 +9791,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -9647,7 +9831,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -9673,7 +9860,7 @@ country_event = {
 	}
 }
 
-#PC Primarty
+#PC Leadership Election
 country_event = {
 	id = rw_canada.299
 	title = rw_canada.299.t
@@ -10341,7 +10528,7 @@ country_event = {
 	}
 }
 
-#Liberal Primarty
+#Liberal Leadership Election
 country_event = {
 	id = rw_canada.301
 	title = rw_canada.301.t
@@ -10507,7 +10694,7 @@ country_event = {
 	}
 }
 
-#NDP Primarty
+#NDP Leadership Election
 country_event = {
 	id = rw_canada.302
 	title = rw_canada.302.t
@@ -10548,7 +10735,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -10576,7 +10766,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -10613,7 +10806,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -10642,7 +10838,10 @@ country_event = {
 							has_government = centrist
 							has_country_flag = ndp_is_centrist
 						}
-						has_government = new_democrat
+						AND = {
+							has_government = new_democrat
+							NOT = { has_country_leader_ideology = quebec_nationalism }
+						}
 					}
 				}
 			}
@@ -10668,7 +10867,7 @@ country_event = {
 	}
 }
 
-#PC Primarty
+#PC Leadership Election
 country_event = {
 	id = rw_canada.303
 	title = rw_canada.303.t
